@@ -1,0 +1,40 @@
+apiVersion: batch/v1
+kind: Job
+metadata: { name: milepost-schema-v2, namespace: milepost-demo }
+spec:
+  backoffLimit: 3
+  activeDeadlineSeconds: 180
+  template:
+    metadata:
+      labels: { app: migrate, tier: compute }
+    spec:
+      restartPolicy: Never
+      serviceAccountName: milepost
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 45
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile: { type: RuntimeDefault }
+      volumes: [{ name: temp, emptyDir: { sizeLimit: 64Mi } }]
+      containers:
+        - name: migrate
+          image: milepost-private:approvals-v2
+          imagePullPolicy: IfNotPresent
+          command: ["node", "scripts/start.mjs", "migrate"]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { cpu: "1", memory: 512Mi }
+          volumeMounts: [{ name: temp, mountPath: /tmp }]
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: { name: milepost-db, key: url }
+            - { name: REDIS_HOST, value: redis }
+            - { name: REDIS_PORT, value: "6379" }
+            - { name: HOME, value: /tmp }

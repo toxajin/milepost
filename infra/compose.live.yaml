@@ -1,0 +1,25 @@
+# Overlay for the laptop. The production image and remote host have no source mounts.
+services:
+  app:
+    build:
+      context: .
+      target: live
+    image: milepost-local:live
+    volumes:
+      - ./web/app:/app/web/app:ro
+      - ./web/components:/app/web/components:ro
+      - ./web/lib:/app/web/lib:ro
+      - ./web/next.config.mjs:/app/web/next.config.mjs:ro
+      - ./web/public:/app/web/public:ro
+      - ./api/src/main.ts:/app/api/src/main.ts:ro
+      - ./api/src/app.module.ts:/app/api/src/app.module.ts:ro
+      - ./api/src/trips:/app/api/src/trips:ro
+      - ./api/src/demo:/app/api/src/demo:ro
+      - ./api/src/jobs:/app/api/src/jobs:ro
+      - ./api/src/mcp:/app/api/src/mcp:ro
+      - ./api/src/storage:/app/api/src/storage:ro
+    healthcheck:
+      start_period: 25s
+      interval: 6s
+      timeout: 8s
+      retries: 12

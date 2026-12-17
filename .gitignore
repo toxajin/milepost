@@ -1,0 +1,57 @@
+node_modules/
+dist/
+.next/
+*.tsbuildinfo
+.env*
+next-env.d.ts
+api/src/generated/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+
+walkthrough/runtime/**
+
+# Machine settings, secrets and Google Routes request counters
+*.env
+*.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.used
+.npmrc
+*.local
+secrets/
+credentials*.json
+service-account*.json
+/requests/
+/route-meter/
+
+# Local tooling and test artifacts
+/graphify-out/*
+!/graphify-out/graph.json
+/.vscode/
+/coverage/
+/artifacts/
+*.zip
+*.tar
+*.tgz
+*.dump
+*.sql.gz
+*.bak
+*.swp
+
+# Keep presenter notes and extra rehearsal captures on the laptop.
+/docs/interview.md
+/evidence/*.png
+!/evidence/Milepost-results.png
+!/evidence/Milepost-receipts.png
+!/evidence/Milepost-traffic-history.png
+!/evidence/Milepost-tour.png
+/evidence/rehearsal.json
+
+# Unused local access-gateway experiments do not ship with the guest build.
+/infra/access.mjs
+/infra/access.test.mjs
+/infra/compose.access.yaml

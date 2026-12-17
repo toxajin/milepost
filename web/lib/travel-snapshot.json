@@ -1,0 +1,410 @@
+[
+  {
+    "road_segment": "WB Stoney Tr: Deerfoot Tr NW to 16 Ave NW",
+    "corridor": "Stoney Trail",
+    "travel_time_mins": "13",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "WB Stoney Tr: Deerfoot Tr NW to Crowchild Tr NW",
+    "corridor": "Stoney Trail",
+    "travel_time_mins": "9",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "NB Deerfoot Tr: 17 Ave SE to Airport Tr NE",
+    "corridor": "Deerfoot Trail",
+    "travel_time_mins": "11",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "NB Deerfoot Tr: Anderson Rd SE to Memorial Dr SE",
+    "corridor": "Deerfoot Trail",
+    "travel_time_mins": "13",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "NB Deerfoot Tr: Anderson Rd SE to Airport Tr NE",
+    "corridor": "Deerfoot Trail",
+    "travel_time_mins": "20",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "SB Deerfoot Tr: Balzac  to Stoney Tr SE via Deerfoot Tr",
+    "corridor": "Deerfoot Trail",
+    "travel_time_mins": "26",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "SB Deerfoot Tr: Balzac  to Stoney Tr SE via Stoney Tr",
+    "corridor": "Stoney Trail",
+    "travel_time_mins": "26",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "SB Deerfoot Tr: 17 Ave SE to Anderson Rd SE",
+    "corridor": "Deerfoot Trail",
+    "travel_time_mins": "9",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "SB Deerfoot Tr: 17 Ave SE to Stoney Tr SE",
+    "corridor": "Deerfoot Trail",
+    "travel_time_mins": "13",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "NB Deerfoot Tr: 274 Ave S to City Centre via Deerfoot Tr",
+    "corridor": "Deerfoot Trail",
+    "travel_time_mins": "32",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "NB Macleod Tr: 274 Ave S to City Centre via Macleod Tr",
+    "corridor": "Macleod Trail",
+    "travel_time_mins": "31",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "SB Deerfoot Tr: Airport Tr NE to Memorial Dr SE",
+    "corridor": "Deerfoot Trail",
+    "travel_time_mins": "7",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "SB Deerfoot Tr: Airport Tr NE to Anderson Rd SE",
+    "corridor": "Deerfoot Trail",
+    "travel_time_mins": "16",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "SB Deerfoot Tr: 64 Ave NE to Memorial Dr SE",
+    "corridor": "Deerfoot Trail",
+    "travel_time_mins": "5",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "NB Crowchild Tr: 50 Ave SW to Memorial Dr NW",
+    "corridor": "Crowchild Trail",
+    "travel_time_mins": "4",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "NB Crowchild Tr: Glenmore Tr SW to 24 Ave NW",
+    "corridor": "Crowchild Trail",
+    "travel_time_mins": "10",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "EB Glenmore Tr: Crowchild Tr SW to Deerfoot Tr SE",
+    "corridor": "Glenmore Trail",
+    "travel_time_mins": "6",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "WB Glenmore Tr: Odgen Rd SE to Crowchild Tr SW",
+    "corridor": "Glenmore Trail",
+    "travel_time_mins": "8",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "WB Glenmore Tr: Odgen Rd SE to Bow Trail SW",
+    "corridor": "Glenmore Trail",
+    "travel_time_mins": "12",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "SB Stoney Tr: Peigan Tr SE to 52 St SE",
+    "corridor": "Stoney Trail",
+    "travel_time_mins": "9",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "SB Stoney Tr: Peigan Tr SE to Macleod Tr SE",
+    "corridor": "Stoney Trail",
+    "travel_time_mins": "14",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "NB Stoney Tr: Peigan Tr SE to Deerfoot Tr NE",
+    "corridor": "Stoney Trail",
+    "travel_time_mins": "14",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "NB Stoney Tr: Peigan Tr SE to McKnight Blvd NE",
+    "corridor": "Stoney Trail",
+    "travel_time_mins": "6",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "EB Stoney Tr: Chaparral Blvd SE to Glenmore Tr SE",
+    "corridor": "Stoney Trail",
+    "travel_time_mins": "10",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "EB Stoney Tr: Chaparral Blvd SE to 16 Ave NE",
+    "corridor": "Stoney Trail",
+    "travel_time_mins": "15",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "WB Stoney Tr: 52 St SE to Macleod Tr SE",
+    "corridor": "Stoney Trail",
+    "travel_time_mins": "5",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "WB Stoney Tr: 52 St SE to James Mckevitt Rd SW",
+    "corridor": "Stoney Trail",
+    "travel_time_mins": "7",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "EB Stoney Tr: Harvest Hills Blvd NW to 16 Ave NE",
+    "corridor": "Stoney Trail",
+    "travel_time_mins": "13",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "EB Stoney Tr: Harvest Hills Blvd NW to Glenmore Tr SE",
+    "corridor": "Stoney Trail",
+    "travel_time_mins": "19",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "EB Stoney W : Sarcee Tr NW to Deerfoot Tr N",
+    "corridor": "Stoney Trail",
+    "travel_time_mins": "8",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "EB Stoney W : Sarcee Tr NW to 16 Ave NE",
+    "corridor": "Stoney Trail",
+    "travel_time_mins": "18",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "WB Stoney Tr: Country Hills Blvd NW to 16 Ave NW",
+    "corridor": "Stoney Trail",
+    "travel_time_mins": "5",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "NB Stoney Tr: 114 Ave SE to 16 Ave NE",
+    "corridor": "Stoney Trail",
+    "travel_time_mins": "8",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "NB Stoney Tr: 114 Ave SE to Deerfoot Tr NE",
+    "corridor": "Stoney Trail",
+    "travel_time_mins": "18",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "SB Stoney Tr: Mcknight Blvd NE to Glenmore Tr SE",
+    "corridor": "Stoney Trail",
+    "travel_time_mins": "8",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "WB Trans Canada Hwy: Hwy 22 to Banff",
+    "corridor": "Trans Canada Highway",
+    "travel_time_mins": "52",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "WB Trans Canada Hwy: Hwy 22 to Kananaskis Village",
+    "corridor": "Trans Canada Highway",
+    "travel_time_mins": "43",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "SB Crowchild Tr: 12 Mile Coulee Rd NW to Glenmore Tr SW",
+    "corridor": "Crowchild Trail",
+    "travel_time_mins": "18",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "WB 16 Ave: Stoney Tr NE to Valley Ridge Bv Via Stoney Tr",
+    "corridor": "16 Avenue",
+    "travel_time_mins": "26",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "NB Deerfoot Tr: 32 Ave NE to Stoney Tr NE",
+    "corridor": "Deerfoot Trail",
+    "travel_time_mins": "7",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "NB Deerfoot Tr: 32 Ave NE to Airport Tr NE",
+    "corridor": "Deerfoot Trail",
+    "travel_time_mins": "4",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "SB Deerfoot Tr: 8 Ave SE to Glenmore Tr SE",
+    "corridor": "Deerfoot Trail",
+    "travel_time_mins": "6",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "SB Deerfoot Tr: 8 Ave SE to Stoney Tr SE",
+    "corridor": "Deerfoot Trail",
+    "travel_time_mins": "15",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "NB Deerfoot Tr: 17 Ave SE to Stoney Tr NE",
+    "corridor": "Deerfoot Trail",
+    "travel_time_mins": "14",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "SB Deerfoot Tr: 64 Ave NE to Anderson Rd SE",
+    "corridor": "Deerfoot Trail",
+    "travel_time_mins": "14",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "NB Deerfoot Tr: Cranston Ave SE to Southland Dr SE",
+    "corridor": "Deerfoot Trail",
+    "travel_time_mins": "11",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "NB Deerfoot Tr: Cranston Ave SE to Memorial Dr SE",
+    "corridor": "Deerfoot Trail",
+    "travel_time_mins": "21",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "NB Deerfoot Tr: 8 Ave NE to Stoney Tr NE",
+    "corridor": "Deerfoot Trail",
+    "travel_time_mins": "9",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "NB Deerfoot Tr: 8 Ave NE to Airport Tr NE",
+    "corridor": "Deerfoot Trail",
+    "travel_time_mins": "7",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "NB Deerfoot Tr: Glenmore Tr SE to Memorial Dr SE",
+    "corridor": "Deerfoot Trail",
+    "travel_time_mins": "7",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "NB Deerfoot Tr: Glenmore Tr SE to Stoney Tr NE",
+    "corridor": "Deerfoot Trail",
+    "travel_time_mins": "17",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "NB Deerfoot Tr: Glenmore Tr SE to Airport Tr NE",
+    "corridor": "Deerfoot Trail",
+    "travel_time_mins": "14",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "SB Deerfoot Tr: Peigan Tr SE to Anderson Rd SE",
+    "corridor": "Deerfoot Trail",
+    "travel_time_mins": "7",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "SB Deerfoot Tr: Peigan Tr SE to Stoney Tr SE",
+    "corridor": "Deerfoot Trail",
+    "travel_time_mins": "12",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "SB Crowchild Tr: 24 Ave NW to 17 Ave SW",
+    "corridor": "Crowchild Trail",
+    "travel_time_mins": "6",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "SB Crowchild Tr: 24 Ave NW to Glenmore Tr SW",
+    "corridor": "Crowchild Trail",
+    "travel_time_mins": "10",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "SB Crowchild Tr: 33 Ave SW to Glenmore Tr SW",
+    "corridor": "Crowchild Trail",
+    "travel_time_mins": "4",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "SB Crowchild Tr: 33 Ave SW to Deerfoot Tr SE",
+    "corridor": "Crowchild Trail",
+    "travel_time_mins": "8",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "NB Crowchild Tr: 50 Ave SW to 24 Ave NW",
+    "corridor": "Crowchild Trail",
+    "travel_time_mins": "8",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "SB Stoney Tr: Mcknight Blvd NE to Deerfoot Tr S",
+    "corridor": "Stoney Trail",
+    "travel_time_mins": "15",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "NB Stoney Tr: McKnight Blvd NE to Deerfoot Tr N",
+    "corridor": "Stoney Trail",
+    "travel_time_mins": "8",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "NB Stoney Tr: McKnight Blvd NE to Crowchild Tr NW",
+    "corridor": "Stoney Trail",
+    "travel_time_mins": "19",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "NB Macleod Tr: N of 25 Ave S to City Centre",
+    "corridor": "Macleod Trail",
+    "travel_time_mins": "3",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "NB Macleod Tr: Anderson Rd SE to 7 Av SE",
+    "corridor": "Macleod Trail",
+    "travel_time_mins": "18",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "NB Macleod Tr: Anderson Rd SE to Crowchild Tr SW",
+    "corridor": "Macleod Trail",
+    "travel_time_mins": "12",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "NB Macleod Tr: Anderson Rd SE to Blackfoot Tr SW",
+    "corridor": "Macleod Trail",
+    "travel_time_mins": "29",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "SB Crowchild Tr: 12 Mile Coulee Rd NW to Memorial Dr NW",
+    "corridor": "Crowchild Trail",
+    "travel_time_mins": "14",
+    "last_update": "2026-12-16T18:03:11.000"
+  },
+  {
+    "road_segment": "WB 16 Ave: Stoney Tr NE to Valley Ridge Bv NW via 16 Ave",
+    "corridor": "16 Avenue",
+    "travel_time_mins": "31",
+    "last_update": "2026-12-16T18:03:11.000"
+  }
+]

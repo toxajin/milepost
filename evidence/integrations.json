@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-12-17T03:21:23.848Z",
+  "approvedFrozen": true,
+  "rate": 1.447,
+  "day": "2026-12-16",
+  "source": "valet",
+  "tools": [
+    {
+      "tool": "review_summary",
+      "fields": [
+        "trips",
+        "review",
+        "approved",
+        "reported_km",
+        "total_cad",
+        "current_cad_per_usd",
+        "rate_date",
+        "rate_source"
+      ]
+    },
+    {
+      "tool": "list_exceptions",
+      "fields": [
+        "trip",
+        "reasons",
+        "difference_km"
+      ]
+    },
+    {
+      "tool": "explain_trip",
+      "fields": [
+        "id",
+        "planned",
+        "reported",
+        "state",
+        "reasons",
+        "estimate_cad"
+      ]
+    }
+  ]
+}

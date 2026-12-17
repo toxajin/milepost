@@ -1,0 +1,137 @@
+{
+  "title": "Milepost • Follow a trip",
+  "steps": [
+    {
+      "file": "web/components/guided-demo.tsx",
+      "line": 13,
+      "title": "Import three rows",
+      "description": "React sends the CSV to NestJS and polls the returned job ID. The status and receipts on screen come from the worker."
+    },
+    {
+      "file": "api/src/main.ts",
+      "line": 3,
+      "title": "Start the API",
+      "description": "NestFactory builds the application from AppModule. Next.js forwards API requests to the loopback listener inside the same container."
+    },
+    {
+      "file": "api/src/app.module.ts",
+      "line": 4,
+      "title": "Wire up the domain",
+      "description": "AppModule imports the TripsModule. Open the next file to see who handles a request and where its dependencies come from."
+    },
+    {
+      "file": "api/src/trips/trips.module.ts",
+      "line": 8,
+      "title": "Register the service",
+      "description": "The trips module registers the controller and injectable service. StorageModule provides the database and queue."
+    },
+    {
+      "file": "api/src/trips/trips.controller.ts",
+      "line": 17,
+      "title": "Return HTTP 202",
+      "description": "The controller accepts the job and exposes a separate status endpoint. An accepted request can still fail later."
+    },
+    {
+      "file": "api/src/trips/trips.service.ts",
+      "line": 124,
+      "title": "Validate before enqueueing",
+      "description": "The service rejects malformed rows and duplicate IDs before work reaches Redis. Retries handle transient failures."
+    },
+    {
+      "file": "api/src/jobs/worker.ts",
+      "line": 22,
+      "title": "Process the report",
+      "description": "A separate BullMQ worker parses the report and starts a serializable database transaction. It can run independently of the web tier."
+    },
+    {
+      "file": "api/src/jobs/imports.ts",
+      "line": 5,
+      "title": "Apply the rows together",
+      "description": "The worker looks up each source ID, records an outcome and writes changes with the audit event. One failed write rolls back the transaction."
+    },
+    {
+      "file": "api/src/trips/rules.ts",
+      "line": 74,
+      "title": "Skip repeated versions",
+      "description": "An unchanged revision produces no write. Older, conflicting and approved revisions have distinct outcomes. This is why two replays can finish with one set of trips."
+    },
+    {
+      "file": "api/src/trips/trips.service.ts",
+      "line": 67,
+      "title": "Protect each approval",
+      "description": "The server checks the revision, driver and note. A stale browser receives 409. The transaction freezes the approved amount in cents and saves the event."
+    },
+    {
+      "file": "web/components/guided-demo.tsx",
+      "line": 140,
+      "title": "Send the same file twice",
+      "description": "Two requests run concurrently. Compare both job IDs, every approved amount and the number of distinct trip IDs before and after."
+    },
+    {
+      "file": "api/src/jobs/worker.ts",
+      "line": 32,
+      "title": "Refresh the FX rate",
+      "description": "The worker queries a fixed public Bank of Canada series. The request contains no driver or trip data. Open estimates use the latest rate."
+    },
+    {
+      "file": "api/src/mcp/server.ts",
+      "line": 51,
+      "title": "Inspect through MCP",
+      "description": "A read-only stdio tool returns flagged trip IDs and reasons. Names and review notes stay out of the result."
+    },
+    {
+      "file": "e2e/mileage.spec.ts",
+      "line": 3,
+      "title": "Check the browser path",
+      "description": "Playwright checks an invalid approval through the API, then resolves the driver in Chrome and verifies the audit log."
+    },
+    {
+      "file": "compose.yaml",
+      "line": 29,
+      "title": "Run locally",
+      "description": "The local Compose project starts the app after PostgreSQL and Redis become healthy. Next.js, NestJS and the worker run as separate processes."
+    },
+    {
+      "file": "infra/kubernetes/05-autoscaling.yaml",
+      "line": 2,
+      "title": "Add application replicas",
+      "description": "Kubernetes can scale app pods from two to five and workers from one to four using CPU requests. This requires a cluster with metrics. The laptop runs Compose."
+    },
+    {
+      "file": "web/lib/traffic.ts",
+      "line": 194,
+      "title": "Load Toronto collision reports",
+      "description": "The date picker sends only one date to the Toronto Police collision archive. Credentials, referrers and driver data are omitted. A failed fetch is visible and the dated trip has a local snapshot."
+    },
+    {
+      "file": "web/lib/traffic.ts",
+      "line": 105,
+      "title": "Find incidents along the route",
+      "description": "Project Toronto coordinates onto the map and measure distance to the Gardiner Expressway. A radius narrows the evidence. Time and location alone cannot prove a detour."
+    },
+    {
+      "file": "web/lib/travel.ts",
+      "line": 14,
+      "title": "Read current segment times",
+      "description": "Validate the City of Calgary payload. Preserve the city clock, keep the newest observation per road segment and show a labelled fallback on failure."
+    },
+    {
+      "file": "web/components/add-trip.tsx",
+      "line": 29,
+      "title": "Build one synthetic trip",
+      "description": "Search the local Niagara Falls and Toronto street index or enter two public addresses. A selection or confirmation starts the map immediately and schedules the distance lookup. A single row reuses the same import, matching and approval rules as the CSV workflow."
+    },
+    {
+      "file": "web/components/trip-map.tsx",
+      "line": 16,
+      "title": "Show the right map",
+      "description": "Sample routes and confirmed addresses load Google Maps inline. Imported addresses need permission before a map opens. A one-way preview cannot establish how far someone drove."
+    },
+    {
+      "file": "api/src/demo/route-provider.ts",
+      "line": 46,
+      "title": "Calculate a capped route",
+      "description": "Both servers use this connector. Reserve a slot before sending public addresses to Google. Return only distance and minutes. The form rounds the plan and offers manual entry if the check fails."
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: app, namespace: milepost-demo }
+spec:
+  # HPA owns the replica count. Applying this file must not reset it.
+  selector:
+    matchLabels: { app: app }
+  strategy:
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  template:
+    metadata:
+      labels: { app: app, tier: compute }
+    spec:
+      serviceAccountName: milepost
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 45
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile: { type: RuntimeDefault }
+      volumes: [{ name: temp, emptyDir: { sizeLimit: 64Mi } }]
+      containers:
+        - name: app
+          image: milepost-private:approvals-v2
+          imagePullPolicy: IfNotPresent
+          command: ["node", "scripts/start.mjs", "app"]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          resources:
+            requests: { cpu: 250m, memory: 320Mi }
+            limits: { cpu: "1", memory: 896Mi }
+          volumeMounts: [{ name: temp, mountPath: /tmp }]
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: { name: milepost-db, key: url }
+            - { name: REDIS_HOST, value: redis }
+            - { name: REDIS_PORT, value: "6379" }
+            - { name: HOME, value: /tmp }
+            - { name: WEB_HOST, value: "0.0.0.0" }
+            - { name: MILEPOST_PRIVATE, value: "1" }
+          ports: [{ name: http, containerPort: 3000 }]
+          startupProbe:
+            tcpSocket: { port: http }
+            periodSeconds: 3
+            failureThreshold: 40
+          livenessProbe:
+            tcpSocket: { port: http }
+            periodSeconds: 12
+          readinessProbe:
+            httpGet:
+              port: http
+              path: /api/dashboard
+              httpHeaders: [{ name: Host, value: "127.0.0.1:3000" }]
+            timeoutSeconds: 4
+            periodSeconds: 8
+---
+apiVersion: v1
+kind: Service
+metadata: { name: milepost, namespace: milepost-demo }
+spec:
+  type: ClusterIP
+  selector: { app: app }
+  ports: [{ port: 3000, targetPort: http }]
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: { name: app, namespace: milepost-demo }
+spec:
+  minAvailable: 1
+  selector: { matchLabels: { app: app } }

@@ -1,0 +1,7 @@
+# Use a downloaded image from the verified GitHub build.
+services:
+  app:
+    image: ${MILEPOST_IMAGE:?Set MILEPOST_IMAGE to the loaded image and commit tag}
+    pull_policy: never
+    environment:
+      MILEPOST_GOOGLE_ROUTES_KEY: ""

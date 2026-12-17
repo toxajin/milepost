@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: worker, namespace: milepost-demo }
+spec:
+  # HPA owns the replica count. Applying this file must not reset it.
+  selector:
+    matchLabels: { app: worker }
+  strategy:
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  template:
+    metadata:
+      labels: { app: worker, tier: compute }
+    spec:
+      serviceAccountName: milepost
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 45
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile: { type: RuntimeDefault }
+      volumes: [{ name: temp, emptyDir: { sizeLimit: 64Mi } }]
+      containers:
+        - name: worker
+          image: milepost-private:approvals-v2
+          imagePullPolicy: IfNotPresent
+          command: ["node", "api/dist/jobs/worker.js"]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { cpu: "1", memory: 512Mi }
+          volumeMounts: [{ name: temp, mountPath: /tmp }]
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: { name: milepost-db, key: url }
+            - { name: REDIS_HOST, value: redis }
+            - { name: REDIS_PORT, value: "6379" }
+            - { name: HOME, value: /tmp }
+            - { name: WORKER_PROBES, value: "1" }
+          startupProbe:
+            exec:
+              command: ["node","-e","if(Date.now()-require('fs').statSync('/tmp/worker-live').mtimeMs>30000) process.exit(1)"]
+            timeoutSeconds: 4
+            periodSeconds: 4
+            failureThreshold: 25
+          readinessProbe:
+            exec:
+              command: ["node","-e","if(Date.now()-require('fs').statSync('/tmp/worker-ready').mtimeMs>30000) process.exit(1)"]
+            timeoutSeconds: 4
+            periodSeconds: 10
+            failureThreshold: 2
+          livenessProbe:
+            exec:
+              command: ["node","-e","if(Date.now()-require('fs').statSync('/tmp/worker-live').mtimeMs>30000) process.exit(1)"]
+            timeoutSeconds: 4
+            periodSeconds: 15
+            failureThreshold: 5

@@ -1,0 +1,507 @@
+.guided {
+  min-height: 100dvh;
+}
+.tour-top,
+.story-foot,
+.tour-steps,
+.file-rows > div,
+.proof-line,
+.outcomes > div,
+.previous,
+.progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.tour-top {
+  background: #0a0b10;
+  color: white;
+  min-height: 80px;
+  gap: 20px;
+  padding: 0 4.5vw;
+  font-size: 15px;
+}
+.tour-top .mark {
+  width: 132px;
+}
+.tour-steps {
+  gap: 2.2vw;
+}
+.tour-steps button {
+  height: 80px;
+  border-bottom: 3px solid transparent;
+  gap: 8px;
+}
+.tour-steps button[aria-current] {
+  border-color: var(--orange);
+}
+.tour-steps button:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+.tour-steps button svg {
+  color: #70d5b7;
+}
+.tour-grid {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  min-height: calc(100dvh - 80px);
+}
+.story {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  color: white;
+  background: #11142a linear-gradient(#070819a1, #0b0e25ba 64%, #030514c4);
+  background-image:
+    linear-gradient(180deg, #070819a1, #0b0e25ba 60%, #030514bc), url('/toronto.webp');
+  background-size: cover;
+  background-position: 80% center;
+  padding: 40px 4.5vw 90px;
+}
+.scene {
+  animation: scene 0.28s ease-out;
+}
+.story small,
+.paper > small {
+  font-size: 16px;
+  letter-spacing: -0.015em;
+  margin: 0 0 22px;
+}
+.story small {
+  color: white;
+}
+.story h1 {
+  font-size: clamp(56px, 6vw, 104px);
+  max-width: 9.4em;
+  line-height: 0.99;
+  text-wrap: balance;
+}
+.story p {
+  font-size: clamp(18px, 1.45vw, 24px);
+  font-weight: 440;
+  margin-top: 24px;
+  max-width: 470px;
+}
+.story .previous {
+  justify-content: flex-start;
+  gap: 8px;
+  font-size: 16px;
+}
+.previous svg {
+  color: #70d5b7;
+}
+.story-foot {
+  position: absolute;
+  bottom: 26px;
+  left: 4.5vw;
+  right: 4.5vw;
+  gap: 16px;
+  font-size: 14px;
+}
+.story .link:hover {
+  color: white;
+  border-color: var(--orange);
+}
+.receipt {
+  margin-top: 13px;
+}
+.sketch {
+  display: block;
+  margin-top: 22px;
+  width: 100%;
+  height: auto;
+  max-height: 150px;
+  overflow: visible;
+}
+.sketch text {
+  font: 500 17px var(--font);
+  fill: white;
+}
+.path {
+  stroke-dasharray: 1;
+  animation: trace 1s ease-in-out;
+}
+.task {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 5vw;
+}
+.paper {
+  width: min(100%, 590px);
+  animation: scene 0.25s ease-out;
+  position: relative;
+  min-width: 0;
+}
+.paper h2,
+.guided .sheet h2 {
+  font-size: clamp(42px, 4.2vw, 70px);
+  letter-spacing: -0.063em;
+}
+.paper p,
+.guided .sheet p {
+  color: #53545c;
+  line-height: 1.4;
+  font-weight: 450;
+}
+.paper > p:not(.equation),
+.proof p {
+  font-size: 19px;
+  margin-top: 16px;
+}
+.paper h3 {
+  margin: 19px 0 8px;
+  font-size: 24px;
+}
+.paper .sheet-foot {
+  position: static;
+}
+.paper > .pill,
+.paper .sheet-foot .pill,
+.paper .actions .pill {
+  min-height: 52px;
+  background: var(--blue);
+  font-size: 16px;
+}
+.paper .pill:enabled:hover {
+  background: #0a0b10;
+}
+.paper > .pill {
+  width: 100%;
+  margin-top: 30px;
+}
+.paper .sheet-foot .pill:disabled {
+  background: #58585c;
+}
+.paper .sheet-foot p {
+  max-width: 270px;
+}
+.paper > .sheet-head {
+  padding: 0;
+}
+.paper .choices label {
+  padding: 16px;
+}
+.file-rows {
+  border-top: 1px solid var(--line);
+  margin-top: 32px;
+}
+.file-rows > div {
+  gap: 14px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.file-rows > div > div:last-child {
+  text-align: right;
+}
+.file-rows strong {
+  font-size: 22px;
+  letter-spacing: -0.04em;
+}
+.file-rows small {
+  font-size: 15px;
+}
+.proof-line {
+  color: var(--muted);
+  font-size: 16px;
+}
+.proof p {
+  margin-bottom: 35px;
+}
+.proof-line.large {
+  font-size: clamp(34px, 3.3vw, 58px);
+  color: var(--ink);
+  letter-spacing: -0.065em;
+}
+.proof-line.large strong:last-child {
+  color: #08785a;
+}
+.proof-line svg {
+  width: 36px;
+  height: 36px;
+}
+.outcomes {
+  margin: 32px 0;
+  border-top: 1px solid var(--line);
+}
+.outcomes > div {
+  padding: 19px 0;
+  gap: 14px;
+  font-size: 18px;
+  border-bottom: 1px solid var(--line);
+  animation: scene 0.4s ease-out backwards;
+}
+.outcomes > div:last-child {
+  animation-delay: 0.2s;
+}
+.outcomes svg {
+  color: #08785a;
+}
+.outcomes strong {
+  margin-left: auto;
+}
+.outcomes small {
+  min-width: 68px;
+  text-align: right;
+}
+.progress {
+  position: absolute;
+  inset: 0;
+  background: #faf9f6e8;
+  justify-content: center;
+  gap: 12px;
+  font-size: 24px;
+}
+.progress svg {
+  width: 30px;
+  height: 30px;
+  color: var(--blue);
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes scene {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-height: 800px) and (min-width: 901px) {
+  .tour-top {
+    min-height: 66px;
+  }
+  .tour-steps button {
+    height: 66px;
+  }
+  .tour-grid {
+    min-height: calc(100dvh - 66px);
+  }
+  .story {
+    padding-bottom: 68px;
+  }
+  .story-foot {
+    bottom: 15px;
+  }
+  .story p {
+    margin-top: 14px;
+  }
+  .task {
+    padding-block: 20px;
+  }
+  .paper .sheet-head {
+    margin-bottom: 14px;
+  }
+  .paper .figures {
+    padding-block: 10px;
+  }
+  .paper h3 {
+    margin-top: 15px;
+  }
+  .paper .sheet-foot {
+    margin-top: 12px;
+    padding-top: 14px;
+  }
+  .paper .source-record {
+    padding-block: 9px;
+    margin-block: 10px;
+  }
+  .paper .field {
+    margin-top: 10px;
+  }
+  .paper .sheet-head h2 {
+    margin-top: 6px;
+  }
+}
+@media (max-width: 1030px) {
+  .tour-top,
+  .tour-top .mark {
+    font-size: 14px;
+  }
+  .tour-top .mark {
+    width: 106px;
+  }
+  .tour-steps {
+    gap: 14px;
+  }
+  .tour-steps button {
+    gap: 4px;
+  }
+  .file-rows strong {
+    font-size: 18px;
+  }
+  .file-rows small {
+    font-size: 14px;
+  }
+}
+@media (max-width: 900px) {
+  .tour-grid {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .tour-top {
+    min-height: 62px;
+    gap: 10px;
+  }
+  .tour-steps {
+    gap: 10px;
+  }
+  .tour-steps button {
+    height: 62px;
+  }
+  .tour-steps button span {
+    display: none;
+  }
+  .story {
+    padding: 24px 5vw 20px;
+    background-position: center 62%;
+  }
+  .scene {
+    padding-top: 0;
+  }
+  .story small,
+  .paper > small {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+  .story h1 {
+    font-size: clamp(34px, 7.5vw, 50px);
+    max-width: none;
+  }
+  .story p {
+    font-size: 16px;
+    margin-top: 10px;
+    max-width: 88%;
+  }
+  .story-foot {
+    position: static;
+    margin-top: 15px;
+  }
+  .story-foot .link,
+  .receipt {
+    font-size: 13px;
+    padding: 4px 0;
+  }
+  .story-foot span {
+    font-size: 13px;
+  }
+  .task {
+    padding: 24px 5vw;
+  }
+  .paper {
+    width: 100%;
+  }
+  .sketch {
+    display: none;
+  }
+  .paper h2 {
+    font-size: 38px;
+  }
+  .paper h3 {
+    font-size: 21px;
+  }
+  .paper > p:not(.equation),
+  .proof p {
+    font-size: 16px;
+  }
+  .paper .source-record {
+    margin-block: 10px;
+  }
+  .paper > .sheet-head {
+    margin-bottom: 12px;
+  }
+  .file-rows {
+    margin-top: 21px;
+  }
+  .paper .choices label {
+    padding: 10px 7px;
+  }
+  .paper .sheet-foot p {
+    max-width: none;
+  }
+  .paper .sheet-foot {
+    position: static;
+    bottom: 0;
+  }
+  .file-rows > div {
+    padding-block: 14px;
+  }
+  .paper > .pill {
+    margin-top: 20px;
+  }
+}
+@media (max-width: 540px) {
+  .tour-steps {
+    gap: 6px;
+  }
+  .tour-steps button {
+    font-size: 12px;
+  }
+  .tour-top .mark {
+    width: 88px;
+  }
+  .tour-top > button {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .paper .actions {
+    gap: 14px;
+  }
+  .paper .actions .pill {
+    font-size: 14px;
+  }
+  .file-rows small {
+    font-size: 12px;
+  }
+  .outcomes > div {
+    font-size: 15px;
+    gap: 6px;
+  }
+  .proof-line {
+    font-size: 14px;
+  }
+  .proof-line.large {
+    font-size: 30px;
+  }
+  .paper .figures {
+    padding-block: 10px;
+  }
+  .paper > .sheet-head h2 {
+    margin-block: 6px;
+  }
+  .paper .sheet-foot {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 350px) {
+  .tour-top .mark {
+    width: 70px;
+  }
+  .tour-steps {
+    gap: 4px;
+  }
+  .tour-top > button {
+    font-size: 12px;
+  }
+  .tour-top > button > svg:not(.mark) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .paper,
+  .path,
+  .outcomes > div {
+    animation: none;
+  }
+}

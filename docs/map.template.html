@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Milepost • Code map</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f6;color:#101115;font-family:Arial,sans-serif;letter-spacing:-.02em}
+header,main{padding:0 4.5vw}header{background:#0d101b;color:white;padding-block:24px 34px}
+nav,.row,.modes,.pager,.links{display:flex;gap:24px;align-items:center}nav,.row,.pager{justify-content:space-between}
+a,button{cursor:pointer;font:inherit;letter-spacing:inherit;border:0;background:none;padding:0;text-decoration:none;color:inherit}
+a{border-bottom:1px solid;padding:8px 0}a:hover,button:hover{color:#2239ee}header a:hover{color:#ff8b64}
+.logo{font-size:31px;letter-spacing:-.065em}h1,h2,p{margin:0}h1{font-size:clamp(48px,5.3vw,85px);font-weight:500;letter-spacing:-.075em;line-height:1.08;margin-top:28px}
+h1:after{content:'';display:inline-block;background:#ff602f;width:.13em;height:.13em;margin-left:.05em}
+h2{font-size:clamp(32px,3vw,52px);font-weight:500;letter-spacing:-.06em}
+.pill{display:inline-flex;align-items:center;justify-content:space-between;gap:22px;background:#fff;color:#111;border-radius:99px;padding:14px 22px;font-size:15px;border:none}
+.pill:hover,header .pill:hover{color:white;background:#1d28ff}
+.row{margin-bottom:26px;border-bottom:1px solid #cececb}.modes button{padding:22px 0;font-size:17px;border-bottom:2px solid transparent}
+.modes button[aria-pressed=true]{color:#1d28ff;border-color:#1d28ff}
+.small{font-size:14px;color:#555862}main{padding-bottom:40px}
+.layout{display:grid;grid-template-columns:minmax(240px,30%) minmax(0,1fr);gap:4vw}
+aside{min-width:0}#topics,#files{max-height:57vh;overflow:auto;padding-right:10px}
+.topic{align-items:center;display:flex;width:100%;gap:16px;font-size:18px;text-align:left;min-height:54px;padding:9px 0;border-bottom:1px solid #d6d6d3}
+.topic span{font-size:13px;color:#63646b}.topic em{font-style:normal;margin-left:auto}
+.topic.active{color:#1d28ff;border-color:#1d28ff}.topic.active span{color:#1d28ff}
+article>p{font-size:18px;color:#46474d;max-width:780px;line-height:1.42;margin:10px 0 18px}
+article>small{display:block;font-size:14px;color:#1d28ff;margin-bottom:8px}
+pre{background:#10131c;color:#f0f2fa;overflow:auto;font:14px/1.6 'DejaVu Sans Mono',monospace;letter-spacing:0;margin:0}
+pre span{padding:0 18px;display:block;min-width:max-content}pre span.match{background:#29325a;box-shadow:inset 3px 0 #ff602f}
+pre i{display:inline-block;min-width:42px;color:#b0b4c7;font-style:normal;user-select:none}
+.path{background:#202432;color:#fff;font:14px/1.4 monospace;letter-spacing:0;padding:12px 18px;overflow-wrap:anywhere}
+.pager{margin-top:16px}.pager .pill{background:#101115;color:white}.pager .pill:hover{background:#1d28ff}
+button:disabled{opacity:.45;cursor:default}
+input{width:100%;border:1px solid #c0c0bd;font:inherit;background:white;padding:12px;margin-bottom:10px}
+.word{display:block;text-align:left;line-height:1.25;overflow-wrap:anywhere;border-bottom:1px solid #cececb;padding:13px 0;width:100%;font-size:18px}
+.word small{display:block;color:#5c5e65;font-size:13px;margin-top:5px}
+.word.active{color:#1d28ff}
+.branch{display:flex;align-items:center;border-bottom:1px solid #d4d4d0;padding:12px 0;gap:12px}
+.branch span{font-size:14px;color:#575965}.branch button{text-align:left;overflow-wrap:anywhere;color:#1d28ff}
+.branch small{margin-left:auto;text-align:right;color:#595963;overflow-wrap:anywhere}
+#node{overflow-wrap:anywhere}#node h2{margin:14px 0}#node p{overflow-wrap:anywhere}#node strong{display:block;margin:20px 0}
+details{border-block:1px solid #ccc;padding:19px 0;font-size:17px;line-height:1.6;margin-top:24px}
+summary{cursor:pointer}details code{font-size:15px;overflow-wrap:anywhere}
+[hidden]{display:none!important}button:focus-visible,a:focus-visible{outline:3px solid #ff602f;outline-offset:3px}
+@media(max-width:750px){.layout{display:block}#topics{display:flex;gap:19px;padding:0;margin-bottom:20px}.topic{white-space:nowrap;gap:5px;font-size:15px;min-height:42px}
+.links,.modes,nav,.row,.pager{gap:14px}.links a{font-size:13px}.pill{gap:7px;padding:12px 14px}.logo{font-size:24px}.links a:first-child,.row>.small{display:none}
+h1{font-size:45px}.modes button{font-size:15px}.row{margin-bottom:15px}article p{font-size:16px}pre{font-size:12px}.path{font-size:13px}#files{max-height:190px;margin-bottom:24px}.branch{flex-wrap:wrap}.branch small{font-size:12px}}
+@media(min-width:751px) and (max-height:840px){header{padding-block:17px 21px}h1{margin-top:16px;font-size:54px}.modes button{padding:16px 0}.row{margin-bottom:16px}pre{font-size:13px;line-height:1.5}article>p{margin:8px 0 13px;font-size:17px}.pager .pill{padding:12px 18px}}
+</style>
+<header><nav><span class="logo">milepost</span><div class="links"><a id="workspace" href="/">Traffic map ↗</a><a id="demo" class="pill" href="/?guide=1">Start guided demo <span>→</span></a></div></nav>
+<h1>Follow a trip through the code</h1></header>
+<main>
+<div class="row"><div class="modes"><button id="tour" aria-pressed="true">Code walkthrough</button><button id="explore" aria-pressed="false">Graphify explorer</button></div><span id="total" class="small"></span></div>
+<div class="layout" id="overview"><aside id="topics"></aside><article><small id="stage"></small><h2 id="title"></h2><p id="description"></p>
+<div id="file" class="path"></div><pre id="source"></pre>
+<div class="pager"><button id="prev">← Back</button><span id="number" class="small"></span><button class="pill" id="next">Next file →</button></div></article></div>
+<div class="layout" id="graph" hidden><aside><input id="search" aria-label="Search symbols or files" placeholder="Search a file or function"><div id="files"></div></aside><article id="node"></article></div>
+<details><summary>How to present this project</summary>
+<p>Open the guided demo. Import the sample, match Sam Altman to North D-218, and approve. For Ada, use the dispatch note and approve. Run two imports, then compare both job receipts.</p>
+<p>Come back here for the implementation. Use ← and → to move through files or look up a function in Graphify. The graph shows source connections from static analysis. The walkthrough explains HTTP and queue boundaries.</p>
+<p>To start locally, open a terminal in the project folder and run <code>bash scripts/demo.sh start</code>. Only use <code>bash scripts/demo.sh reset</code> to discard the synthetic session before another rehearsal.</p>
+<p>Independent interview project. Synthetic data only. No payments or affiliation with Cardata.</p></details>
+</main>
+<script>
+const {rows,symbols,edges}=/* MILEPOST_DATA */;
+const $=id=>document.getElementById(id);
+if(location.protocol==='file:'){
+ $('demo').href='http://127.0.0.1:3000/?guide=1';
+ $('workspace').href='http://127.0.0.1:3000/';
+}
+const add=(el,tag,txt,cls='')=>{const n=document.createElement(tag);n.textContent=txt;n.className=cls;el.append(n);return n};
+let index=0;
+const buttons=rows.map((r,i)=>{
+ const b=add($('topics'),'button','','topic');
+ add(b,'span',String(i+1).padStart(2,'0'));b.append(r.title);add(b,'em','↗');b.onclick=()=>select(i);return b
+});
+function select(i){
+ index=Math.max(0,Math.min(rows.length-1,i));const r=rows[index];
+ for(const [k,b] of buttons.entries()){b.classList.toggle('active',k===index);b.setAttribute('aria-pressed',k===index)}
+ const active=buttons[index],list=$('topics');
+ if(list.scrollWidth>list.clientWidth+1)list.scrollLeft=active.offsetLeft-list.offsetLeft;
+ else if(active.offsetTop<list.offsetTop+list.scrollTop||active.offsetTop+active.offsetHeight>list.offsetTop+list.clientHeight+list.scrollTop)list.scrollTop=active.offsetTop-list.offsetTop-4;
+ $('stage').textContent=r.area;$('file').textContent=r.file+'  ·  line '+r.line;$('title').textContent=r.title;
+ $('description').textContent=r.description;$('source').replaceChildren();
+ r.code.forEach((line,j)=>{const n=add($('source'),'span','',r.start+j===r.line?'match':'');add(n,'i',String(r.start+j));n.append(line||' ')});
+ $('source').scrollLeft=0;$('prev').disabled=index===0;$('next').textContent=index===rows.length-1?'Start over ↺':'Next file →';
+ $('number').textContent=(index+1)+' of '+rows.length;
+}
+$('next').onclick=()=>select((index+1)%rows.length);$('prev').onclick=()=>select(index-1);
+document.addEventListener('keydown',e=>{if($('overview').hidden||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight')select(index+1);if(e.key==='ArrowLeft')select(index-1)});
+const byId=new Map(symbols.map(n=>[n.id,n]));let current;
+function symbol(id){
+ const n=byId.get(id);if(!n)return;current=id;
+ const el=$('node');el.replaceChildren();add(el,'small','Graphify · Static source connections');add(el,'h2',n.label);
+ add(el,'p',n.file+' · '+n.at);
+ const i=rows.findIndex(r=>r.file===n.file);
+ if(i!==-1)add(el,'button','Open walkthrough step '+(i+1)+' ↗','word').onclick=()=>{mode(false);select(i)};
+ const paths=edges.filter(([a,b])=>a===id||b===id);
+ add(el,'strong',paths.length+' direct connections');
+ paths.forEach(([a,b,rel])=>{const peer=byId.get(a===id?b:a);const row=add(el,'div','','branch');add(row,'span',a===id?rel+' →':'← '+rel);add(row,'button',peer.label).onclick=()=>symbol(peer.id);add(row,'small',peer.file+' · '+peer.at)});
+ files();
+}
+function files(){
+ const q=$('search').value.toLowerCase().trim();const el=$('files');el.replaceChildren();
+ const found=symbols.filter(s=>(s.file+' '+s.label).toLowerCase().includes(q));
+ if(!found.length)add(el,'p','No matching symbols. Try “worker” or “trip”.');
+ found.forEach(s=>{const b=add(el,'button',s.label,'word'+(current===s.id?' active':''));b.onclick=()=>symbol(s.id);add(b,'small',s.file+' · '+s.at)});
+}
+$('search').oninput=files;
+function mode(isGraph){
+ $('overview').hidden=isGraph;$('graph').hidden=!isGraph;
+ $('tour').setAttribute('aria-pressed',!isGraph);$('explore').setAttribute('aria-pressed',isGraph);
+ $('total').textContent=isGraph?symbols.length+' symbols · '+edges.length+' connections':'Use ← and → to navigate';
+ if(isGraph)symbol(current||symbols.find(n=>n.label==='TripsService')?.id||symbols[0].id);
+}
+$('explore').onclick=()=>mode(true);$('tour').onclick=()=>mode(false);mode(false);select(0);
+</script></html>

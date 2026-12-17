@@ -1,0 +1,128 @@
+name: Milepost CI/CD
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*.*.*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  verify:
+    name: Build and test both editions
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      COMPOSE_PROJECT_NAME: milepost-ci
+      COMPOSE_FILE: compose.yaml:infra/compose.test.yaml
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run generate
+      - run: npm test
+      - run: npm run docs:check
+      - name: Build the guest site and scan its public assets
+        run: |
+          npm run walkthrough
+          docker build --tag "milepost-guest:$GITHUB_SHA" walkthrough
+      - name: Smoke-test the guest image and its API boundary
+        run: |
+          docker run -d --name guest --read-only --cap-drop ALL --security-opt no-new-privileges \
+            -p 127.0.0.1:13008:3400 -e PUBLIC_HOST=127.0.0.1:13008 "milepost-guest:$GITHUB_SHA"
+          # The Docker port can accept TCP before Node is ready to serve HTTP.
+          curl -fsS --retry 15 --retry-all-errors --retry-delay 1 --max-time 4 \
+            --output "$RUNNER_TEMP/guest.html" http://127.0.0.1:13008/
+          grep -qi '<title>Milepost' "$RUNNER_TEMP/guest.html"
+          for path in /api/dashboard /api/reset /.env /code-map.html; do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' "http://127.0.0.1:13008$path")
+            [[ "$code" == 403 || "$code" == 404 ]]
+          done
+      - name: Compile Next.js and NestJS in the production Dockerfile
+        run: |
+          docker compose build app
+          docker tag milepost-test:review "milepost:$GITHUB_SHA"
+      - name: Start the built image with isolated PostgreSQL and Redis
+        run: docker compose up -d --no-build --wait --wait-timeout 150
+      - run: npx playwright install --with-deps chromium webkit
+      - name: WebKit trip form at desktop, tablet and phone sizes
+        run: node walkthrough/check-form.mjs
+      - name: Playwright against the production image
+        env:
+          MILEPOST_E2E_EXTERNAL: '1'
+          MILEPOST_BASE_URL: http://127.0.0.1:13009
+        run: npm run e2e
+      - name: Show container logs on failure
+        if: failure()
+        run: |
+          docker compose logs --tail=60 app
+          docker logs --tail=40 guest
+      - name: Package the tested Linux images and their checksums
+        if: github.event_name != 'pull_request'
+        run: |
+          mkdir -p artifacts
+          for name in milepost milepost-guest; do
+            docker save "$name:$GITHUB_SHA" | gzip -1 > "artifacts/$name-linux-amd64.tar.gz"
+          done
+          cd artifacts
+          printf '%s\n' "$GITHUB_SHA" > COMMIT
+          sha256sum COMMIT *.tar.gz > SHA256SUMS
+      - uses: actions/upload-artifact@v7
+        if: github.event_name != 'pull_request'
+        with:
+          name: milepost-${{ github.sha }}
+          path: artifacts/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Tear down the disposable test stack
+        if: always()
+        run: |
+          docker compose down --volumes
+          docker rm -f guest || true
+
+  release:
+    name: Publish verified images to GitHub Releases
+    needs: verify
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: milepost-${{ github.sha }}
+          path: dist
+      - name: Verify and publish this exact build
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(cat COMMIT)" = "$GITHUB_SHA"
+          sha256sum --check SHA256SUMS
+          # Only the current tag can publish, even if an older run is retried.
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_REF_NAME" --jq .sha)" = "$GITHUB_SHA"
+          notes="Tested Docker images for Linux x86-64. [Run either edition](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/docs/operations.md#download-a-tested-build) or [try the guided import](https://cardata-interview.knota.ca/?guide=1)."
+          files=(COMMIT milepost-linux-amd64.tar.gz milepost-guest-linux-amd64.tar.gz SHA256SUMS)
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --clobber "${files[@]}"
+            gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --notes "$notes"
+          else
+            gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+              --title "Milepost $GITHUB_REF_NAME" --notes "$notes" "${files[@]}"
+          fi

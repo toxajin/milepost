@@ -1,0 +1,11 @@
+# Disposable local test stack. Requires Compose 2.24.4 or newer.
+services:
+  db:
+    ports: !reset []
+  redis:
+    ports: !reset []
+  app:
+    image: milepost-test:review
+    environment:
+      MILEPOST_GOOGLE_ROUTES_KEY: ""
+    ports: !override ["127.0.0.1:13009:3000"]

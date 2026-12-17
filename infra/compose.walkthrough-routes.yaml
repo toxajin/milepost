@@ -1,0 +1,14 @@
+# Isolated guest server only. Relative paths are under the isolated walkthrough folder.
+services:
+  site:
+    user: "${MILEPOST_METER_UID:?Specify the unprivileged meter owner}:${MILEPOST_METER_GID:?Specify the meter group}"
+    env_file:
+      - ./routes.env
+    environment:
+      MILEPOST_ROUTE_LEDGER: /route-meter
+    volumes:
+      - type: bind
+        source: ./requests
+        target: /route-meter
+        bind:
+          create_host_path: false

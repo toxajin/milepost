@@ -1,0 +1,11 @@
+# Only the laptop API can spend these 500 slots. The meter survives database resets.
+services:
+  app:
+    environment:
+      MILEPOST_ROUTE_LEDGER: /route-meter
+    volumes:
+      - type: bind
+        source: ${MILEPOST_COUNTER_HOME:?Supply the private counter directory}
+        target: /route-meter
+        bind:
+          create_host_path: false

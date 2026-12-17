@@ -1,0 +1,80 @@
+# A private, independent origin. No public listener or account configuration.
+name: milepost-interview
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: miles
+      POSTGRES_DB: miles
+      POSTGRES_PASSWORD: ${MILEPOST_DB_PASSWORD:?Set a private random hex value}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [data]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U miles -d miles']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 320m
+    cpus: 0.50
+    logging: &small_logs
+      driver: json-file
+      options:
+        max-size: '4m'
+        max-file: '2'
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ['redis-server', '--appendonly', 'yes', '--maxmemory-policy', 'noeviction']
+    networks: [data]
+    volumes:
+      - queue:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 128m
+    cpus: 0.25
+    logging: *small_logs
+  app:
+    image: milepost-private:approvals-v2
+    pull_policy: never
+    init: true
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgresql://miles:${MILEPOST_DB_PASSWORD:?Set a private random hex value}@db:5432/miles
+      REDIS_HOST: redis
+      REDIS_PORT: '6379'
+      WEB_HOST: '0.0.0.0'
+      MILEPOST_PRIVATE: '1'
+    cap_drop: ['ALL']
+    security_opt: ['no-new-privileges:true']
+    mem_limit: 900m
+    cpus: 1.0
+    logging: *small_logs
+    networks: [data, web]
+    ports:
+      - '127.0.0.1:18337:3000'
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3000/api/dashboard').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 8s
+      timeout: 4s
+      retries: 20
+networks:
+  data:
+    internal: true
+  web: {}
+volumes:
+  pgdata: {}
+  queue: {}

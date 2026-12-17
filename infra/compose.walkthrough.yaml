@@ -1,0 +1,26 @@
+# No routes to NestJS, the database, the queue, or the private application.
+name: milepost-walkthrough
+services:
+  site:
+    image: milepost-walkthrough:browser-v12
+    pull_policy: never
+    init: true
+    restart: unless-stopped
+    environment:
+      PUBLIC_HOST: ${MILEPOST_PREVIEW_HOST:?Supply only the agreed public host}
+    ports:
+      - "127.0.0.1:${MILEPOST_PREVIEW_PORT:-18339}:3400"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    mem_limit: 96m
+    cpus: 0.4
+    pids_limit: 48
+    healthcheck:
+      test: ['CMD','node','-e',"fetch('http://127.0.0.1:3400/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+    logging:
+      driver: json-file
+      options: { max-size: '1m', max-file: '1' }

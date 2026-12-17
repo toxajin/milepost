@@ -1,0 +1,9 @@
+{
+  "apps": 2,
+  "workers": 2,
+  "singleSeed": true,
+  "sharedDatabaseTrips": 19,
+  "privateHostRejected": true,
+  "crossReplicaPolling": true,
+  "replay": "3 unchanged"
+}
